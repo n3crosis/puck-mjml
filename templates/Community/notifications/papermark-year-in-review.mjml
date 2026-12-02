@@ -1,0 +1,453 @@
+<!-- Port of React Email's MIT-licensed demo; copyright React Email contributors.
+Source: https://github.com/resend/react-email/blob/674d8ec2804b86be5d99156383fb1810179847bf/apps/demo/emails/Community/notifications/papermark-year-in-review.tsx
+Public upstream PreviewProps only. See THIRD_PARTY_NOTICES.md for the MIT license.
+Activity statistics retain the source auto-layout table: equal preferred desktop
+columns, intrinsic mobile widths, and editable cell text. Body padding reproduces
+the original browser margin. Divider padding represents collapsed 24px/8.04px
+source margins after the preceding paragraph's 16px bottom space. Location badges
+retain adjacent source paragraphs without inter-element text spacing. Keep the
+formatter from inserting visible spaces between these inline-block paragraphs. -->
+<!-- prettier-ignore -->
+<mjml>
+  <mj-head>
+    <mj-title>Your Year with Papermark</mj-title>
+    <mj-preview>See your stats from 2024</mj-preview>
+    <mj-attributes>
+      <mj-all
+        font-family="ui-sans-serif,system-ui,sans-serif,&#x27;Apple Color Emoji&#x27;,&#x27;Segoe UI Emoji&#x27;,&#x27;Segoe UI Symbol&#x27;,&#x27;Noto Color Emoji&#x27;"
+      />
+      <mj-text padding="0px" color="#101828" />
+    </mj-attributes>
+    <mj-style inline="inline">
+      .paper-location-badges p {
+        display: inline-block;
+        border-radius: 9999px;
+        background-color: #10b981;
+        font-weight: 500;
+        padding: 4px 12px;
+        margin: 4px;
+        color: #ffffff;
+      }
+      .paper-activity-stats td p {
+        overflow-wrap: normal;
+        word-break: normal;
+      }
+      .paper-activity-stats td p:nth-of-type(1) {
+        font-size: 14px;
+        line-height: 20px;
+        font-weight: 500;
+        color: #a63b00;
+        margin: 16px 0px;
+      }
+      .paper-activity-stats td p:nth-of-type(2) {
+        font-size: 36px;
+        line-height: 40px;
+        font-weight: 700;
+        color: #101828;
+        margin: 4px 0px;
+      }
+      .paper-activity-stats td p:nth-of-type(3) {
+        font-size: 24px;
+        line-height: 32px;
+        color: #101828;
+        margin: 16px 0px;
+      }
+
+      /* Style both opaque surfaces; solid colors remain fallbacks for email clients. */
+      .paper-orange,
+      .paper-orange > table {
+        background-image: radial-gradient(
+          circle at bottom right,
+          #fb7a00 0%,
+          transparent 60%
+        ) !important;
+      }
+      .paper-gray,
+      .paper-gray > table {
+        background-image: radial-gradient(
+          circle at bottom right,
+          #4b5563 0%,
+          transparent 60%
+        ) !important;
+      }
+      .paper-sand,
+      .paper-sand > table {
+        background-image: radial-gradient(
+          circle at bottom right,
+          #e4c5a0 0%,
+          transparent 60%
+        ) !important;
+      }
+      .paper-green,
+      .paper-green > table {
+        background-image: radial-gradient(
+          circle at bottom right,
+          #10b981 0%,
+          transparent 60%
+        ) !important;
+      }
+    </mj-style>
+    <mj-style>
+      body {
+        padding: 8px !important;
+      }
+      p {
+        margin: 0;
+      }
+      a {
+        color: inherit;
+      }
+      .community-rich-4 a:nth-of-type(1) {
+        display: block;
+        color: #101828;
+        text-decoration: none;
+      }
+    </mj-style>
+    <mj-style inline="inline">
+      .reference-heading h1,
+      .reference-heading h2 {
+        margin: 0;
+        font-family: inherit;
+        font-size: inherit;
+        font-weight: inherit;
+        line-height: inherit;
+        letter-spacing: inherit;
+        color: inherit;
+        text-transform: inherit;
+      }
+    </mj-style>
+  </mj-head>
+  <mj-body width="600px" background-color="#ffffff">
+    <mj-section padding="32px">
+      <mj-column padding="0px">
+        <mj-text
+          padding="16px 0px 32px"
+          color="#000000"
+          font-size="24px"
+          line-height="32px"
+          font-weight="700"
+          align="center"
+          letter-spacing="-1.2px"
+          >Papermark</mj-text
+        >
+        <mj-text
+          padding="0px 0px 16px"
+          font-size="14px"
+          color="#000000"
+          line-height="20px"
+          align="center"
+          letter-spacing="0.7px"
+          text-transform="uppercase"
+          >2024 in review</mj-text
+        >
+        <mj-text
+          padding="0px 0px 16px"
+          font-size="36px"
+          color="#000000"
+          line-height="45px"
+          font-weight="500"
+          align="center"
+          css-class="reference-heading"
+          ><h1>Your Year with Papermark</h1></mj-text
+        >
+        <mj-text
+          padding="0px 0px 32px"
+          font-size="18px"
+          color="#000000"
+          line-height="32px"
+          align="center"
+          >What a year it's been! Let's take a look at how you've used Papermark to share your
+          important documents.</mj-text
+        >
+        <mj-button
+          href="https://www.papermark.com"
+          align="center"
+          padding="0px"
+          inner-padding="16px 48px"
+          border-radius="999px"
+          font-size="14px"
+          line-height="20px"
+          background-color="#101828"
+          color="#ffffff"
+          font-weight="700"
+          >Share your stats</mj-button
+        >
+      </mj-column>
+    </mj-section>
+    <mj-section padding="0px">
+      <mj-column padding="0px"><mj-spacer height="24px" /></mj-column>
+    </mj-section>
+    <mj-wrapper
+      padding="0px"
+      background-color="#fff2e6"
+      border-radius="16px"
+      css-class="paper-orange"
+    >
+      <mj-section padding="32px 32px 0px">
+        <mj-column padding="0px">
+          <mj-text
+            padding="0px"
+            font-size="30px"
+            line-height="36px"
+            font-weight="500"
+            color="#a63b00"
+            align="center"
+            css-class="reference-heading"
+            ><h1>Viewers spent</h1></mj-text
+          >
+          <mj-text
+            padding="16px 0px"
+            font-size="72px"
+            line-height="1"
+            font-weight="700"
+            color="#101828"
+            align="center"
+            >1234</mj-text
+          >
+          <mj-text
+            padding="0px 0px 16px"
+            font-size="30px"
+            line-height="36px"
+            font-weight="500"
+            align="center"
+            >minutes on your documents</mj-text
+          >
+          <mj-text padding="0px 0px 16px" font-size="14px" line-height="20px" align="center"
+            >That's a lot of engagement! Your documents are resonating with your visitors.</mj-text
+          >
+          <mj-divider border-color="#eaeaea" border-width="1px" padding="8px 0px 8.04px" />
+          <mj-text
+            padding="20px 0px 0px"
+            font-size="12px"
+            line-height="16px"
+            font-weight="500"
+            align="center"
+            letter-spacing="0.6px"
+            text-transform="uppercase"
+            css-class="reference-heading"
+            ><h1>Your activity</h1></mj-text
+          >
+        </mj-column>
+      </mj-section>
+      <mj-section padding="20px 32px 32px">
+        <mj-column padding="0px">
+          <mj-table
+            padding="0px"
+            width="100%"
+            table-layout="auto"
+            cellpadding="0"
+            cellspacing="0"
+            color="#101828"
+            css-class="paper-activity-stats"
+          >
+            <tr>
+              <td style="width: 33.33333333333333%; text-align: center">
+                <p>You uploaded</p>
+                <p>25</p>
+                <p>documents</p>
+              </td>
+              <td style="width: 33.33333333333333%; text-align: center">
+                <p>You shared</p>
+                <p>50</p>
+                <p>links</p>
+              </td>
+              <td style="width: 33.33333333333333%; text-align: center">
+                <p>You received</p>
+                <p>500</p>
+                <p>views</p>
+              </td>
+            </tr>
+          </mj-table>
+        </mj-column>
+      </mj-section>
+    </mj-wrapper>
+    <mj-section padding="0px">
+      <mj-column padding="0px">
+        <mj-spacer height="24px" />
+      </mj-column>
+    </mj-section>
+    <mj-section
+      padding="32px"
+      background-color="#edeef0"
+      border-radius="16px"
+      css-class="paper-gray"
+    >
+      <mj-column padding="0px">
+        <mj-text
+          padding="0px"
+          font-size="30px"
+          line-height="36px"
+          font-weight="500"
+          color="#1e2939"
+          align="center"
+          css-class="reference-heading"
+          ><h1>Your top document</h1></mj-text
+        >
+        <mj-text
+          padding="16px 0px"
+          font-size="24px"
+          line-height="24px"
+          font-weight="700"
+          color="#101828"
+          align="center"
+          >&quot;Q4 Financial Report&quot;</mj-text
+        >
+        <mj-text
+          padding="0px 0px 16px"
+          font-size="48px"
+          line-height="48px"
+          font-weight="500"
+          align="center"
+          >150 views</mj-text
+        >
+        <mj-text padding="0px 0px 16px" font-size="14px" line-height="20px" align="center"
+          >This document really caught your visitor's attention!</mj-text
+        >
+      </mj-column>
+    </mj-section>
+    <mj-section padding="0px">
+      <mj-column padding="0px">
+        <mj-spacer height="24px" />
+      </mj-column>
+    </mj-section>
+    <mj-section
+      padding="32px"
+      background-color="#fcf9f6"
+      border-radius="16px"
+      css-class="paper-sand"
+    >
+      <mj-column padding="0px">
+        <mj-text
+          padding="0px"
+          font-size="30px"
+          line-height="36px"
+          font-weight="500"
+          color="#9c7b4a"
+          align="center"
+          css-class="reference-heading"
+          ><h1>Your most active month</h1></mj-text
+        >
+        <mj-text
+          padding="16px 0px"
+          font-size="48px"
+          line-height="48px"
+          font-weight="700"
+          align="center"
+          >September</mj-text
+        >
+        <mj-text
+          padding="0px 0px 16px"
+          font-size="30px"
+          line-height="36px"
+          font-weight="500"
+          align="center"
+          >with 200 views</mj-text
+        >
+        <mj-text padding="0px 0px 16px" font-size="14px" line-height="20px" align="center"
+          >September was your busiest month. What did you share that got so much attention?</mj-text
+        >
+        <mj-divider border-color="#eaeaea" border-width="1px" padding="8px 0px 8.04px" />
+        <mj-text
+          padding="20px 0px 0px"
+          font-size="12px"
+          line-height="16px"
+          font-weight="500"
+          align="center"
+          letter-spacing="0.6px"
+          text-transform="uppercase"
+          css-class="reference-heading"
+          ><h1>You're in the top</h1></mj-text
+        >
+        <mj-text
+          padding="16px 0px"
+          font-size="72px"
+          line-height="1"
+          font-weight="700"
+          align="center"
+          >95%</mj-text
+        >
+        <mj-text
+          padding="0px 0px 16px"
+          font-size="20px"
+          line-height="28px"
+          font-weight="500"
+          align="center"
+          >of sharers on Papermark</mj-text
+        >
+        <mj-text padding="0px 0px 16px" font-size="14px" line-height="20px" align="center"
+          >You're one of our most active users. Thank you for sharing with Papermark!</mj-text
+        >
+      </mj-column>
+    </mj-section>
+    <mj-section padding="0px">
+      <mj-column padding="0px">
+        <mj-spacer height="24px" />
+      </mj-column>
+    </mj-section>
+    <mj-section
+      padding="32px"
+      background-color="#e7f8f2"
+      border-radius="16px"
+      css-class="paper-green"
+    >
+      <mj-column padding="0px">
+        <mj-text
+          padding="0px"
+          font-size="30px"
+          line-height="36px"
+          font-weight="500"
+          color="#065f46"
+          align="center"
+          css-class="reference-heading"
+          ><h1>Your documents were viewed from</h1></mj-text
+        >
+        <mj-text
+          padding="16px 0px"
+          font-size="14px"
+          line-height="20px"
+          align="center"
+          css-class="paper-location-badges"
+          ><p>United States</p><p>United Kingdom</p><p>Germany</p><p>Japan</p>
+        </mj-text>
+        <mj-text
+          padding="0px 0px 16px"
+          font-size="14px"
+          line-height="20px"
+          color="#065f46"
+          align="center"
+          >Your documents get attention from all over the world!</mj-text
+        >
+      </mj-column>
+    </mj-section>
+    <mj-section padding="40px 0px 24px">
+      <mj-column padding="0px">
+        <mj-text padding="0px 0px 16px" font-size="20px" line-height="32px" align="center"
+          >We're excited to support you next year!<br />Happy Holidays from the Papermark team
+          :)</mj-text
+        >
+        <mj-button
+          href="https://www.papermark.com"
+          align="center"
+          padding="16px 0px"
+          inner-padding="16px 48px"
+          border-radius="999px"
+          font-size="14px"
+          line-height="20px"
+          background-color="#101828"
+          color="#ffffff"
+          font-weight="700"
+          >Share your stats</mj-button
+        >
+        <mj-text
+          padding="0px"
+          font-size="14px"
+          line-height="20px"
+          align="center"
+          font-weight="700"
+          css-class="community-rich-4"
+          ><a href="https://www.papermark.com/">Go to your dashboard</a>
+        </mj-text>
+      </mj-column>
+    </mj-section>
+  </mj-body>
+</mjml>

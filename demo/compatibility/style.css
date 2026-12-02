@@ -1,0 +1,472 @@
+/* The demo supplies public Puck plugin content without replacing its layout. */
+.demo-workspace {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  height: 100%;
+}
+.demo-plugin-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+.demo-plugin-button:focus-visible,
+.compatibility :is(button, input, select, summary, a):focus-visible {
+  outline: 2px solid var(--puck-color-focus-ring, #3157d5);
+  outline-offset: 2px;
+}
+/* Keep native text labels within the existing rail, including Compatibility. */
+.demo-workspace nav:has(.demo-plugin-button) span {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.demo-plugin-panel {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  overflow: auto;
+}
+.demo-plugin-panel[hidden] {
+  display: none;
+}
+.demo-plugin-panel--compatibility {
+  background: var(--puck-color-surface, #fff);
+}
+/* Match Puck's sidebar chrome: its tokens, borders, and type scale. */
+.compatibility {
+  --compat-border: var(--puck-border-width-regular, 1px) solid var(--puck-color-border, #dcdcdc);
+  --compat-radius: var(--puck-radius-m, 6px);
+  --compat-muted: var(--puck-color-text-secondary, #5a5a5a);
+  --compat-accent: var(--puck-color-interactive, #1d5fd6);
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  padding-bottom: 16px;
+  color: var(--puck-color-text, #181818);
+  font-family: var(--puck-font-family, inherit);
+  font-size: 13px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.compatibility > :not(.compatibility-heading) {
+  margin-inline: 12px;
+}
+.compatibility p {
+  margin: 8px 0;
+}
+.compatibility a {
+  color: var(--compat-accent);
+  text-underline-offset: 3px;
+}
+.compatibility summary {
+  cursor: pointer;
+}
+.compatibility-heading {
+  padding: 16px 12px;
+  border-bottom: var(--compat-border);
+}
+.compatibility-heading h2 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.compatibility-heading p {
+  margin: 4px 0 0;
+  color: var(--compat-muted);
+  font-size: 12px;
+}
+.compatibility-help {
+  margin-top: 12px;
+  padding: 8px 10px;
+  border: var(--compat-border);
+  border-radius: var(--compat-radius);
+  background: var(--puck-color-surface-subtle, #fafafa);
+  color: var(--compat-muted);
+  font-size: 12px;
+}
+.compatibility-help summary {
+  color: var(--puck-color-text, #181818);
+  font-weight: 500;
+}
+.compatibility-callout {
+  padding: 10px 12px;
+  border-radius: var(--compat-radius);
+  background: var(--puck-color-interactive-soft, #eef4fd);
+  color: var(--puck-color-text, #181818);
+}
+.compatibility-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  margin-block: 12px;
+}
+.compatibility-controls label {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  color: var(--compat-muted);
+  font-size: 12px;
+  font-weight: 500;
+}
+.compatibility-controls :is(input, select) {
+  box-sizing: border-box;
+  min-width: 0;
+  width: 100%;
+  height: 34px;
+  padding: 0 10px;
+  border: var(--puck-field-border-width, 1px) solid var(--puck-field-color-border, #dcdcdc);
+  border-radius: var(--puck-field-radius, 4px);
+  color: var(--puck-field-color-text, #181818);
+  background: var(--puck-field-color-bg, #fff);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 400;
+}
+/* Replace the platform arrow with the chevron used by Puck's select fields. */
+.compatibility-controls select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-inline-end: 30px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath fill='none' stroke='%235a5a5a' stroke-linecap='round' stroke-linejoin='round' stroke-width='24' d='m208 96-80 80-80-80'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  background-size: 12px;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+.compatibility-controls :is(input, select):hover {
+  border-color: var(--puck-color-border-hover, #b3b3b3);
+}
+.compatibility-muted {
+  color: var(--compat-muted);
+  font-size: 12px;
+}
+.compatibility-controls .compatibility-muted {
+  margin: -4px 0 0;
+}
+/* Sidebar panels are narrow, so summary figures read as labelled rows. */
+.compatibility-summary {
+  display: grid;
+  gap: 6px;
+  margin-block: 12px;
+}
+.compatibility-summary > div {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 8px 10px;
+  border: var(--compat-border);
+  border-radius: var(--compat-radius);
+}
+.compatibility-summary strong {
+  flex: none;
+  min-width: 2ch;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1;
+}
+.compatibility-summary span {
+  color: var(--compat-muted);
+  font-size: 12px;
+  line-height: 1.35;
+}
+.compatibility-summary .compatibility-stat--review {
+  border-color: #f0c674;
+  background: #fff8e6;
+}
+.compatibility-summary .compatibility-stat--review strong {
+  color: #8a5a00;
+}
+.compatibility-summary .compatibility-stat--clear {
+  border-color: #a7dcbc;
+  background: #effaf3;
+}
+.compatibility-summary .compatibility-stat--clear strong {
+  color: #1d6b3d;
+}
+.compatibility-analysis-notes {
+  margin-block: 12px;
+  color: var(--compat-muted);
+  font-size: 12px;
+}
+.compatibility-analysis-notes ul {
+  padding-left: 18px;
+}
+.compatibility-results-toolbar {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+  margin-block: 16px 8px;
+  padding-top: 16px;
+  border-top: var(--compat-border);
+}
+.compatibility-results-toolbar [role="group"] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  padding: 2px;
+  border-radius: var(--compat-radius);
+  background: var(--puck-color-surface-muted, #f1f1f1);
+}
+.compatibility-results-toolbar button,
+.compatibility-error button {
+  cursor: pointer;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--compat-muted);
+  border-radius: calc(var(--compat-radius) - 2px);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 6px 8px;
+}
+.compatibility-results-toolbar button {
+  flex: 1 1 120px;
+}
+.compatibility-results-toolbar button:hover {
+  color: var(--puck-color-text, #181818);
+}
+.compatibility-results-toolbar button[aria-pressed="true"] {
+  background: var(--puck-color-surface, #fff);
+  color: var(--puck-color-text, #181818);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 12%);
+}
+.compatibility-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  cursor: pointer;
+}
+.compatibility-check input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--compat-accent);
+  flex: none;
+}
+.compatibility-results {
+  display: grid;
+  gap: 8px;
+}
+.compatibility-feature {
+  border: var(--compat-border);
+  border-radius: var(--compat-radius);
+  background: var(--puck-color-surface, #fff);
+  overflow: clip;
+}
+.compatibility-feature:hover {
+  border-color: var(--puck-color-border-hover, #b3b3b3);
+}
+.compatibility-feature[open] {
+  border-color: var(--puck-color-border-hover, #b3b3b3);
+}
+.compatibility-feature > summary {
+  display: grid;
+  grid-template-columns: 12px minmax(0, 1fr);
+  column-gap: 8px;
+  row-gap: 6px;
+  padding: 10px 12px;
+  list-style: none;
+}
+.compatibility-feature > summary::-webkit-details-marker {
+  display: none;
+}
+/* A chevron, rotated when open, matches Puck's collapsible sections. */
+.compatibility-feature > summary::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  margin: 6px 0 0 2px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  color: var(--compat-muted);
+  transform: rotate(-45deg);
+  transition: transform var(--puck-duration-fast, 120ms) ease;
+}
+.compatibility-feature[open] > summary::before {
+  transform: rotate(45deg);
+}
+.compatibility-feature summary strong {
+  font-size: 13px;
+  font-weight: 600;
+}
+.compatibility-feature summary small {
+  display: block;
+  color: var(--compat-muted);
+  font-size: 11px;
+  font-weight: 400;
+  white-space: normal;
+}
+.compatibility-feature-status {
+  grid-column: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.compatibility-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  font-size: 0;
+}
+.compatibility-counts > span {
+  font-size: 11px;
+}
+.compatibility-badge,
+.compatibility-counts > span {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+.compatibility-badge--unsupported {
+  background: #fdeceb;
+  color: #9b2c27;
+}
+.compatibility-badge--partial {
+  background: #fff3d6;
+  color: #7f5410;
+}
+.compatibility-badge--unknown {
+  background: var(--puck-color-surface-muted, #f1f1f1);
+  color: var(--compat-muted);
+}
+.compatibility-badge--supported {
+  background: #e3f5ea;
+  color: #1d6b3d;
+}
+.compatibility-counts > .compatibility-badge--empty {
+  background: transparent;
+  color: var(--puck-color-text-subtle, #8a8a8a);
+  font-weight: 500;
+}
+.compatibility-feature-status > small {
+  color: var(--compat-muted);
+}
+.compatibility-evidence {
+  padding: 10px 12px;
+  border-top: var(--compat-border);
+  background: var(--puck-color-surface-subtle, #fafafa);
+  font-size: 12px;
+}
+.compatibility-evidence ul {
+  margin: 6px 0 0;
+  padding-left: 18px;
+}
+.compatibility-evidence code {
+  font-size: 11px;
+}
+.compatibility-details {
+  padding: 0 12px 12px;
+  border-top: var(--compat-border);
+  font-size: 12px;
+}
+.compatibility-details a {
+  display: inline-block;
+  max-width: 100%;
+  margin-top: 4px;
+  font-weight: 500;
+}
+.compatibility-client-results {
+  display: grid;
+  gap: 6px;
+  margin-block: 10px;
+}
+.compatibility-client-result {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 8px;
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: var(--compat-radius);
+  background: var(--puck-color-surface-subtle, #fafafa);
+}
+.compatibility-client-result > div {
+  min-width: 0;
+}
+.compatibility-client-result > div:first-child {
+  flex: 1 0 100%;
+}
+.compatibility-client-result > div:nth-child(n + 4) {
+  flex: 1 0 100%;
+}
+.compatibility-client-result dt {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.compatibility-client-result > div:nth-child(n + 4) dt {
+  position: static;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  clip-path: none;
+  margin-top: 4px;
+  color: var(--compat-muted);
+  font-size: 11px;
+  font-weight: 600;
+}
+.compatibility-client-result dd {
+  margin: 0;
+}
+.compatibility-client-result > div:first-child dd {
+  font-weight: 600;
+}
+.compatibility-client-result > div:nth-child(2) dd {
+  color: var(--compat-muted);
+  font-size: 11px;
+}
+.compatibility-client-result dd p {
+  margin: 0 0 4px;
+}
+.compatibility-empty {
+  border: 1px dashed var(--puck-color-border, #dcdcdc);
+  border-radius: var(--compat-radius);
+  padding: 16px 12px;
+  text-align: center;
+  color: var(--compat-muted);
+}
+.compatibility-empty strong {
+  color: var(--puck-color-text, #181818);
+}
+.compatibility-error {
+  padding: 12px;
+  border: 1px solid #f3c4c1;
+  border-radius: var(--compat-radius);
+  background: #fdeceb;
+  color: #9b2c27;
+}
+.compatibility-error button {
+  border-color: #d89a96;
+  color: #9b2c27;
+  background: var(--puck-color-surface, #fff);
+}
+.compatibility-footer {
+  margin-top: 20px;
+  padding-top: 12px;
+  border-top: var(--compat-border);
+  color: var(--compat-muted);
+  font-size: 11px;
+}

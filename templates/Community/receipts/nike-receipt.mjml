@@ -1,0 +1,602 @@
+<!-- Port of React Email's MIT-licensed demo; copyright React Email contributors.
+Source: https://github.com/resend/react-email/blob/674d8ec2804b86be5d99156383fb1810179847bf/apps/demo/emails/Community/receipts/nike-receipt.tsx
+Public upstream PreviewProps only. See THIRD_PARTY_NOTICES.md for the MIT license.
+Responsive adaptation: the product row retains its source 260px artwork and stacks before the 518px row no longer fits. Order metadata retains the source 170px first cell and stacks at narrow widths. Recommendation pairs stack at narrow widths and use 1.4 leading for readable mobile cards; desktop retains the source line-height of 1 and source image/text insets. Equal native recommendation columns remain an approximation of the source auto-layout cell widths. The tracking row stacks before its 222px button border box (220px source content plus two 1px borders) outgrows a half-column. Footer navigation retains the source 370px auto-layout table on desktop and fills the available width with stacked links at narrow widths. Recommendation bottom spacing retains the source 20px row + 22px section, split across the 24px native card gap and 18px section gap. -->
+<mjml>
+  <mj-head>
+    <mj-title>Your Nike order is on its way</mj-title>
+    <mj-preview>Get your order summary, estimated delivery date and more</mj-preview>
+    <mj-attributes>
+      <mj-all font-family="inherit" />
+      <mj-text padding="0px" />
+    </mj-attributes>
+    <mj-style>
+      body {
+        font-family:
+          -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell,
+          "Helvetica Neue", sans-serif !important;
+        padding: 8px !important;
+      }
+      p {
+        margin: 0;
+      }
+      a {
+        color: inherit;
+      }
+      .nike-source-link > div {
+        line-height: normal !important;
+      }
+      .nike-source-control a,
+      .nike-source-control p,
+      .nike-source-control > span {
+        line-height: normal !important;
+      }
+      .nike-order-details > table {
+        font-weight: 700;
+      }
+      .nike-order-details p + p {
+        margin-top: 12px;
+        font-weight: 500;
+        line-height: 1.4;
+        color: #6f6f6f;
+      }
+      .nike-store-navigation > table {
+        max-width: 100%;
+        line-height: normal !important;
+      }
+      .nike-store-navigation a {
+        color: #000000;
+        text-decoration: none;
+        font-weight: 500;
+      }
+      .community-rich-0 a:nth-of-type(1) {
+        color: #000000;
+        text-decoration: none;
+      }
+      .community-rich-1 a:nth-of-type(1) {
+        color: #000000;
+        text-decoration: none;
+      }
+      .community-rich-2 a:nth-of-type(1) {
+        color: #000000;
+        text-decoration: none;
+      }
+      .community-rich-3 a:nth-of-type(1) {
+        color: #000000;
+        text-decoration: none;
+      }
+      .community-rich-4 a:nth-of-type(1) {
+        color: #000000;
+        text-decoration: none;
+      }
+      /* The source product row needs 616px: 518px + 80px section padding,
+         2px card border, and 16px body padding. */
+      @media only screen and (max-width: 615px) {
+        .nike-product-column {
+          width: 100% !important;
+          max-width: 100% !important;
+        }
+      }
+      /* Two 222px columns need 542px: 444px + 80px section padding,
+         2px card border, and 16px body padding. Recommendations keep 480px. */
+      @media only screen and (max-width: 541px) {
+        .nike-tracking-column {
+          width: 100% !important;
+          max-width: 100% !important;
+        }
+      }
+      @media only screen and (max-width: 479px) {
+        .nike-order-details > table > tbody > tr > td {
+          display: block;
+          width: auto !important;
+        }
+        .nike-store-navigation > table {
+          width: 100% !important;
+        }
+        .nike-store-navigation > table > tbody > tr > td {
+          display: block;
+          width: auto;
+        }
+        .nike-recommendations > table > tbody > tr > td {
+          padding-left: 14px !important;
+          padding-right: 14px !important;
+        }
+        .nike-recommendation-card > table > tbody > tr > td {
+          padding-left: 6px !important;
+          padding-right: 6px !important;
+        }
+        .nike-recommendation-text {
+          padding-left: 4px !important;
+          padding-right: 4px !important;
+        }
+        .nike-recommendation-text > div {
+          line-height: 1.4 !important;
+        }
+      }
+    </mj-style>
+    <mj-style inline="inline">
+      .reference-heading h1,
+      .reference-heading h2 {
+        margin: 0;
+        font-family: inherit;
+        font-size: inherit;
+        font-weight: inherit;
+        line-height: inherit;
+        letter-spacing: inherit;
+        color: inherit;
+        text-transform: inherit;
+      }
+    </mj-style>
+  </mj-head>
+  <mj-body width="600px" background-color="#ffffff">
+    <mj-section padding="0px"
+      ><mj-column padding="0px"><mj-spacer height="10px" /></mj-column
+    ></mj-section>
+    <mj-wrapper padding="0px" border="1px solid #e5e5e5" css-class="nike-receipt-card">
+      <mj-section padding="22px 40px" background-color="#F7F7F7" css-class="nike-tracking">
+        <mj-column
+          padding="0px"
+          width="50%"
+          vertical-align="middle"
+          css-class="nike-tracking-column"
+        >
+          <mj-text padding="0px" font-size="14px" line-height="2" font-weight="700"
+            >Tracking Number</mj-text
+          >
+          <mj-text
+            padding="12px 0px 0px"
+            font-size="14px"
+            line-height="1.4"
+            font-weight="500"
+            color="#6F6F6F"
+            >1ZV218970300071628</mj-text
+          >
+        </mj-column>
+        <mj-column
+          padding="0px"
+          width="50%"
+          vertical-align="middle"
+          css-class="nike-tracking-column"
+        >
+          <mj-button
+            align="right"
+            padding="0px"
+            inner-padding="10px 0px"
+            border-radius="0px"
+            font-size="16px"
+            background-color="#F7F7F7"
+            color="#000000"
+            border="1px solid #929292"
+            font-weight="500"
+            width="222px"
+            css-class="nike-source-control"
+            >Track Package</mj-button
+          >
+        </mj-column>
+      </mj-section>
+      <mj-section padding="0px">
+        <mj-column padding="0px">
+          <mj-divider border-color="#E5E5E5" border-width="1px" padding="0px" />
+        </mj-column>
+      </mj-section>
+      <mj-section padding="40px 74px">
+        <mj-column padding="0px">
+          <mj-image
+            src="https://demo.react.email/static/nike-logo.png"
+            alt="Nike"
+            width="66px"
+            height="22px"
+            align="center"
+            padding="0px"
+          />
+          <mj-text
+            padding="21.44px 0px"
+            font-size="32px"
+            line-height="1.3"
+            font-weight="700"
+            align="center"
+            letter-spacing="-1px"
+            css-class="reference-heading"
+            ><h1>It's On Its Way.</h1></mj-text
+          >
+          <mj-text
+            padding="0px"
+            font-size="14px"
+            line-height="2"
+            color="#747474"
+            font-weight="500"
+            align="center"
+            >Your order is on its way. Use the link above to track its progress.</mj-text
+          >
+          <mj-text
+            padding="24px 0px 0px"
+            font-size="14px"
+            line-height="2"
+            color="#747474"
+            font-weight="500"
+            align="center"
+            >We´ve also charged your payment method for the cost of your order and will be removing
+            any authorization holds. For payment details, please visit your Orders page on Nike.com
+            or in the Nike app.</mj-text
+          >
+        </mj-column>
+      </mj-section>
+      <mj-section padding="0px">
+        <mj-column padding="0px">
+          <mj-divider border-color="#E5E5E5" border-width="1px" padding="0px" />
+        </mj-column>
+      </mj-section>
+      <mj-section padding="22px 40px">
+        <mj-column padding="0px">
+          <mj-text padding="0px" font-size="15px" line-height="2" font-weight="700"
+            >Shipping to: Alan Turing</mj-text
+          >
+          <mj-text padding="0px" font-size="14px" line-height="2" font-weight="500" color="#747474"
+            >2125 Chestnut St, San Francisco, CA 94123</mj-text
+          >
+        </mj-column>
+      </mj-section>
+      <mj-section padding="0px">
+        <mj-column padding="0px">
+          <mj-divider border-color="#E5E5E5" border-width="1px" padding="0px" />
+        </mj-column>
+      </mj-section>
+      <mj-section padding="40px">
+        <mj-column padding="0px" width="260px" css-class="nike-product-column">
+          <mj-image
+            src="https://demo.react.email/static/nike-product.png"
+            alt="Brazil 2022/23 Stadium Away Women&#x27;s Nike Dri-FIT Soccer Jersey"
+            width="260px"
+            align="left"
+            padding="0px"
+          />
+        </mj-column>
+        <mj-column padding="0px 0px 0px 12px" width="258px" css-class="nike-product-column">
+          <mj-text padding="0px" font-size="14px" line-height="2" font-weight="500"
+            >Brazil 2022/23 Stadium Away Women's Nike Dri-FIT Soccer Jersey</mj-text
+          >
+          <mj-text padding="0px" font-size="14px" line-height="2" font-weight="500" color="#747474"
+            >Size L (12–14)</mj-text
+          >
+        </mj-column>
+      </mj-section>
+      <mj-section padding="0px">
+        <mj-column padding="0px">
+          <mj-divider border-color="#E5E5E5" border-width="1px" padding="0px" />
+        </mj-column>
+      </mj-section>
+      <mj-section padding="22px 40px 40px">
+        <mj-column padding="0px">
+          <mj-table
+            padding="0px"
+            font-size="14px"
+            line-height="2"
+            table-layout="auto"
+            css-class="nike-order-details"
+            ><tr>
+              <td style="width: 170px; vertical-align: top">
+                <p>Order Number</p>
+                <p>C0106373851</p>
+              </td>
+              <td style="vertical-align: top">
+                <p>Order Date</p>
+                <p>Sep 22, 2022</p>
+              </td>
+            </tr></mj-table
+          >
+        </mj-column>
+      </mj-section>
+      <mj-section padding="0px 40px 22px">
+        <mj-column padding="0px">
+          <mj-button
+            align="center"
+            padding="0px"
+            inner-padding="10px 0px"
+            border-radius="0px"
+            font-size="16px"
+            background-color="#ffffff"
+            color="#000000"
+            border="1px solid #929292"
+            font-weight="500"
+            width="222px"
+            css-class="nike-source-control"
+            >Order Status</mj-button
+          >
+        </mj-column>
+      </mj-section>
+      <mj-section padding="0px">
+        <mj-column padding="0px">
+          <mj-divider border-color="#E5E5E5" border-width="1px" padding="0px" />
+        </mj-column>
+      </mj-section>
+      <mj-section padding="22px 0px 0px">
+        <mj-column padding="0px">
+          <mj-text
+            padding="16px 0px"
+            font-size="32px"
+            line-height="1.3"
+            font-weight="700"
+            align="center"
+            letter-spacing="-1px"
+            >Top Picks For You</mj-text
+          >
+        </mj-column>
+      </mj-section>
+      <mj-section padding="20px 0px 18px" css-class="nike-recommendations">
+        <mj-group width="50%" css-class="nike-recommendation-pair">
+          <mj-column padding="0px 2px 24px 4px" width="50%" css-class="nike-recommendation-card">
+            <mj-image
+              src="https://demo.react.email/static/nike-recomendation-1.png"
+              alt="Brazil 2022/23 Stadium Away Women&#x27;s Nike Dri-FIT Soccer Jersey"
+              align="left"
+              fluid-on-mobile="true"
+              padding="0px"
+            />
+            <mj-text
+              padding="12px 10px 0px"
+              font-size="15px"
+              line-height="1"
+              css-class="nike-recommendation-text"
+              font-weight="500"
+              >USWNT 2022/23 Stadium Home</mj-text
+            >
+            <mj-text
+              padding="4px 10px 0px"
+              font-size="15px"
+              line-height="1"
+              css-class="nike-recommendation-text"
+              color="#747474"
+              >Women's Nike Dri-FIT Soccer Jersey</mj-text
+            >
+          </mj-column>
+          <mj-column padding="0px 2px 24px" width="50%" css-class="nike-recommendation-card">
+            <mj-image
+              src="https://demo.react.email/static/nike-recomendation-2.png"
+              alt="Brazil 2022/23 Stadium Away Women&#x27;s Nike Dri-FIT Soccer Jersey"
+              align="left"
+              fluid-on-mobile="true"
+              padding="0px"
+            />
+            <mj-text
+              padding="12px 10px 0px"
+              font-size="15px"
+              line-height="1"
+              css-class="nike-recommendation-text"
+              font-weight="500"
+              >Brazil 2022/23 Stadium Goalkeeper</mj-text
+            >
+            <mj-text
+              padding="4px 10px 0px"
+              font-size="15px"
+              line-height="1"
+              css-class="nike-recommendation-text"
+              color="#747474"
+              >Men's Nike Dri-FIT Short-Sleeve Football Shirt</mj-text
+            >
+          </mj-column>
+        </mj-group>
+        <mj-group width="50%" css-class="nike-recommendation-pair">
+          <mj-column padding="0px 2px 24px" width="50%" css-class="nike-recommendation-card">
+            <mj-image
+              src="https://demo.react.email/static/nike-recomendation-4.png"
+              alt="Brazil 2022/23 Stadium Away Women&#x27;s Nike Dri-FIT Soccer Jersey"
+              align="left"
+              fluid-on-mobile="true"
+              padding="0px"
+            />
+            <mj-text
+              padding="12px 10px 0px"
+              font-size="15px"
+              line-height="1"
+              css-class="nike-recommendation-text"
+              font-weight="500"
+              >FFF</mj-text
+            >
+            <mj-text
+              padding="4px 10px 0px"
+              font-size="15px"
+              line-height="1"
+              css-class="nike-recommendation-text"
+              color="#747474"
+              >Women's Soccer Jacket</mj-text
+            >
+          </mj-column>
+          <mj-column padding="0px 4px 24px 2px" width="50%" css-class="nike-recommendation-card">
+            <mj-image
+              src="https://demo.react.email/static/nike-recomendation-4.png"
+              alt="Brazil 2022/23 Stadium Away Women&#x27;s Nike Dri-FIT Soccer Jersey"
+              align="left"
+              fluid-on-mobile="true"
+              padding="0px"
+            />
+            <mj-text
+              padding="12px 10px 0px"
+              font-size="15px"
+              line-height="1"
+              css-class="nike-recommendation-text"
+              font-weight="500"
+              >FFF</mj-text
+            >
+            <mj-text
+              padding="4px 10px 0px"
+              font-size="15px"
+              line-height="1"
+              css-class="nike-recommendation-text"
+              color="#747474"
+              >Women's Nike Pre-Match Football Top</mj-text
+            >
+          </mj-column>
+        </mj-group>
+      </mj-section>
+      <mj-section padding="0px">
+        <mj-column padding="0px">
+          <mj-divider border-color="#E5E5E5" border-width="1px" padding="0px" />
+        </mj-column>
+      </mj-section>
+      <mj-section padding="20px 40px 0px" background-color="#F7F7F7">
+        <mj-column padding="0px">
+          <mj-text padding="16px 0px" font-size="14px" line-height="24px" font-weight="700"
+            >Get Help</mj-text
+          >
+        </mj-column>
+      </mj-section>
+      <mj-section padding="22px 40px" background-color="#F7F7F7">
+        <mj-column padding="0px" width="33.333%">
+          <mj-text
+            padding="0px"
+            font-size="13.5px"
+            line-height="1.5"
+            font-weight="500"
+            css-class="community-rich-0 nike-source-link"
+            ><a href="https://www.nike.com/">Shipping Status</a>
+          </mj-text>
+        </mj-column>
+        <mj-column padding="0px" width="33.333%">
+          <mj-text
+            padding="0px"
+            font-size="13.5px"
+            line-height="1.5"
+            font-weight="500"
+            css-class="community-rich-1 nike-source-link"
+            ><a href="https://www.nike.com/">Shipping &amp; Delivery</a>
+          </mj-text>
+        </mj-column>
+        <mj-column padding="0px" width="33.333%">
+          <mj-text
+            padding="0px"
+            font-size="13.5px"
+            line-height="1.5"
+            font-weight="500"
+            css-class="community-rich-2 nike-source-link"
+            ><a href="https://www.nike.com/">Returns &amp; Exchanges</a>
+          </mj-text>
+        </mj-column>
+      </mj-section>
+      <mj-section padding="0px 40px 22px" background-color="#F7F7F7">
+        <mj-column padding="0px" width="33.333%">
+          <mj-text
+            padding="0px"
+            font-size="13.5px"
+            line-height="1.5"
+            font-weight="500"
+            css-class="community-rich-3 nike-source-link"
+            ><a href="https://www.nike.com/">How to Return</a>
+          </mj-text>
+        </mj-column>
+        <mj-column padding="0px" width="66.667%">
+          <mj-text
+            padding="0px"
+            font-size="13.5px"
+            line-height="1.5"
+            font-weight="500"
+            css-class="community-rich-4 nike-source-link"
+            ><a href="https://www.nike.com/">Contact Options</a>
+          </mj-text>
+        </mj-column>
+      </mj-section>
+      <mj-section padding="0px 20px" background-color="#F7F7F7">
+        <mj-column padding="0px">
+          <mj-divider border-color="#E5E5E5" border-width="1px" padding="0px" />
+        </mj-column>
+      </mj-section>
+      <mj-section padding="32px 40px 22px" background-color="#F7F7F7">
+        <mj-column padding="0px" width="7%" vertical-align="middle">
+          <mj-image
+            src="https://demo.react.email/static/nike-phone.png"
+            alt="Nike Phone"
+            width="16px"
+            height="26px"
+            align="left"
+            padding="0px"
+          />
+        </mj-column>
+        <mj-column padding="0px" width="43%" vertical-align="middle">
+          <mj-text padding="0px" font-size="13.5px" line-height="24px" font-weight="500"
+            >1-800-806-6453</mj-text
+          >
+        </mj-column>
+        <mj-column padding="0px" width="50%" vertical-align="middle">
+          <mj-text padding="0px" font-size="13.5px" line-height="24px" font-weight="500"
+            >4 am - 11 pm PT</mj-text
+          >
+        </mj-column>
+      </mj-section>
+      <mj-section padding="0px">
+        <mj-column padding="0px">
+          <mj-divider border-color="#E5E5E5" border-width="1px" padding="0px" />
+        </mj-column>
+      </mj-section>
+      <mj-section padding="22px 0px 0px">
+        <mj-column padding="0px">
+          <mj-text
+            padding="16px 0px"
+            font-size="32px"
+            line-height="1.3"
+            font-weight="700"
+            align="center"
+            letter-spacing="-1px"
+            >Nike.com</mj-text
+          >
+        </mj-column>
+      </mj-section>
+      <mj-section padding="12px 0px 34px">
+        <mj-column padding="0px">
+          <mj-table
+            padding="0px"
+            font-size="16px"
+            width="370px"
+            table-layout="auto"
+            align="center"
+            css-class="nike-store-navigation"
+            ><tr>
+              <td style="text-align: center"><a href="https://www.nike.com/">Men</a></td>
+              <td style="text-align: center"><a href="https://www.nike.com/">Women</a></td>
+              <td style="text-align: center"><a href="https://www.nike.com/">Kids</a></td>
+              <td style="text-align: center"><a href="https://www.nike.com/">Customize</a></td>
+            </tr></mj-table
+          >
+        </mj-column>
+      </mj-section>
+      <mj-section padding="0px">
+        <mj-column padding="0px">
+          <mj-divider border-color="#E5E5E5" border-width="1px" padding="0px" />
+        </mj-column>
+      </mj-section>
+      <mj-section padding="22px 0px">
+        <mj-column padding="0px">
+          <mj-table
+            padding="0px"
+            font-size="13px"
+            line-height="24px"
+            color="#AFAFAF"
+            width="166px"
+            table-layout="auto"
+            align="center"
+            ><tr>
+              <td style="text-align: center">Web Version</td>
+              <td style="text-align: center">Privacy Policy</td>
+            </tr></mj-table
+          >
+          <mj-text
+            padding="30px 0px"
+            font-size="13px"
+            line-height="24px"
+            color="#AFAFAF"
+            align="center"
+            >Please contact us if you have any questions. (If you reply to this email, we won't be
+            able to see it.)</mj-text
+          >
+          <mj-text padding="0px" font-size="13px" line-height="24px" color="#AFAFAF" align="center"
+            >© 2022 Nike, Inc. All Rights Reserved.</mj-text
+          >
+          <mj-text padding="0px" font-size="13px" line-height="24px" color="#AFAFAF" align="center"
+            >NIKE, INC. One Bowerman Drive, Beaverton, Oregon 97005, USA.</mj-text
+          >
+        </mj-column>
+      </mj-section>
+    </mj-wrapper>
+    <mj-section padding="0px"
+      ><mj-column padding="0px"><mj-spacer height="10px" /></mj-column
+    ></mj-section>
+  </mj-body>
+</mjml>

@@ -1,0 +1,815 @@
+@import "./example.css";
+@import "./fields.css";
+@import "./editor-chrome.css";
+@import "./property-inspector.css";
+@import "./attribute-editor.css";
+@import "./color-input.css";
+@import "./block-palette.css";
+@import "./editor-overlays.css";
+@import "./email-outline.css";
+@import "./table-editor.css";
+@import "./spacing-overlay.css";
+@import "./table-resize.css";
+@import "./export-dialog.css";
+
+.pm-editor {
+  height: 100%;
+  min-height: 620px;
+  display: flex;
+  flex-direction: column;
+  background: #f6f7f9;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+}
+/* Header and dialog buttons follow Puck's secondary button tokens. */
+.pm-preview-button,
+.pm-preview-actions button {
+  border: var(--puck-border-width-regular, 1px) solid var(--puck-color-border, #dcdcdc);
+  border-radius: var(--puck-radius-m, 4px);
+  background: var(--puck-color-surface, #fff);
+  color: var(--puck-color-text, #000);
+  font-family: var(--puck-font-family, inherit);
+  font-weight: var(--puck-font-weight-medium, 500);
+  letter-spacing: var(--puck-letter-spacing-ui, 0.05ch);
+  min-height: 32px;
+  padding: 5px 12px;
+  font-size: 12px;
+  line-height: 20px;
+  cursor: pointer;
+  transition:
+    background-color var(--puck-duration-fast, 120ms) ease,
+    border-color var(--puck-duration-fast, 120ms) ease;
+}
+.pm-preview-button:hover,
+.pm-preview-actions button:hover:not(:disabled) {
+  background: var(--puck-color-interactive-soft, #f3f6fb);
+  border-color: var(--puck-color-border-hover, #767676);
+}
+.pm-editor > .Puck,
+.pm-editor-workspace > .Puck {
+  flex: 1;
+  min-height: 0;
+}
+.pm-editor :where([class*="_PuckHeader-inner_"]) {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+}
+.pm-editor :where([class*="_PuckHeader-title_"]) {
+  min-width: 0;
+  overflow: hidden;
+}
+.pm-editor :where([class*="_PuckHeader-title_"]) :is(h1, h2) {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pm-preview-button {
+  flex: none;
+  white-space: nowrap;
+  font-size: 13px;
+  line-height: 20px;
+  padding: 8px 12px;
+}
+/* Puck's built-in menu retains sidebar and history behavior on narrower screens. */
+@media (max-width: 1000px) {
+  .pm-editor--custom-header [class*="_PuckLayout-header_"] {
+    overflow: visible;
+  }
+  .pm-editor--custom-header :where([class*="_PuckHeader-menuButton_"]) {
+    display: block;
+    grid-column: 3;
+    grid-row: 1;
+    justify-self: end;
+  }
+  .pm-editor--custom-header :where([class*="_PuckHeader-tools_"]) {
+    display: contents;
+  }
+  .pm-editor--custom-header :where([class*="_PuckHeader-toggle_"]) {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .pm-editor--custom-header :where([class*="_PuckHeader-title_"]) {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .pm-editor--custom-header :where([class*="_MenuBar_"]) {
+    display: none;
+    position: static;
+    grid-column: 1 / -1;
+    grid-row: 2;
+    padding: 8px 0 0;
+    margin: 0;
+    border: 0;
+    border-top: 1px solid var(--puck-color-border);
+  }
+  .pm-editor--custom-header :where([class*="_MenuBar--menuOpen_"]) {
+    display: block;
+  }
+  .pm-editor--custom-header :where([class*="_MenuBar-inner_"]) {
+    flex-wrap: wrap;
+  }
+}
+.pm-canvas {
+  min-height: 100vh;
+  padding: 34px 0;
+}
+.pm-email {
+  margin: 0 auto;
+}
+.pm-section,
+.pm-wrapper {
+  box-sizing: border-box;
+  direction: ltr;
+}
+.pm-columns {
+  display: grid;
+  gap: 0;
+}
+.pm-columns-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.pm-columns-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.pm-flex-section > div,
+.pm-flex-group > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+}
+.pm-flex-column,
+.pm-flex-group,
+.pm-native-column {
+  min-width: 0;
+  box-sizing: border-box;
+}
+.pm-native-column-content {
+  box-sizing: border-box;
+}
+/* Native MJML rows use inline formatting. Keep the legacy flex renderer above. */
+.pm-native-inline-section > div,
+.pm-native-inline-group > div {
+  display: block;
+}
+/* The per-editor public onAction bridge activates every destination before
+   pointer hit-testing and keeps this preview until Puck finishes drop/cancel.
+   Mixed-baseline rows top-align only while a drag preview is active. */
+.pm-native-inline-section > [data-pm-native-dragging="true"],
+.pm-native-inline-group > [data-pm-native-dragging="true"] {
+  display: flex !important;
+  flex-wrap: wrap;
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: var(--pm-native-drag-justify, flex-start);
+}
+/* Puck contracts pointer hit candidates by 6px. A full-width nested Group
+   otherwise hides its Section's outer insertion edges. Give only active,
+   registered Section rows an 8px hit area without changing their content box.
+   Contain the negative margins so they cannot collapse into the email layout. */
+.pm-native-inline-section:has(> [data-pm-native-dragging="true"]) {
+  display: flow-root;
+}
+.pm-native-inline-section > [data-pm-native-dragging="true"] {
+  box-sizing: border-box;
+  width: auto;
+  height: auto;
+  margin: -8px;
+  padding: 8px;
+}
+.pm-native-inline-section > [data-pm-native-dragging="true"]:not(:has(> [data-puck-component])) {
+  min-height: calc(var(--puck-slot-min-empty-height, 100px) + 16px);
+}
+.pm-native-inline-section > [data-pm-native-dragging="true"][data-pm-native-drag-axis="y"] {
+  flex-direction: column;
+}
+[data-pm-native-dragging="true"] > .pm-native-inline-column,
+[data-pm-native-dragging="true"] > .pm-native-inline-group {
+  flex-shrink: 0;
+}
+.pm-native-inline-column,
+.pm-native-inline-group {
+  display: inline-block;
+}
+.pm-native-inline-column.pm-native-gutter {
+  box-sizing: content-box;
+}
+.pm-native-column-table,
+.pm-native-content-table {
+  display: table;
+  /* Fixed layout keeps desktop image widths from becoming responsive minimums.
+     Only an explicitly intrinsic column opts its own structural tables in. */
+  table-layout: var(--pm-native-table-layout, fixed);
+  width: 100%;
+  border-spacing: 0;
+}
+.pm-native-column-cell,
+.pm-native-content-cell {
+  display: table-cell;
+}
+/* Source previews and empty-image prompts are editor UI, not email text. */
+.pm-native-inline-section .pm-raw,
+.pm-native-inline-column .pm-raw,
+.pm-native-inline-column .pm-image-empty {
+  font-size: 12px;
+  line-height: 1.5;
+}
+.pm-carousel-main {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+}
+.pm-carousel-thumbnails {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 8px;
+}
+.pm-carousel-thumbnails img {
+  width: 52px;
+  height: 36px;
+  object-fit: cover;
+}
+.pm-text {
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.pm-native-text {
+  box-sizing: content-box;
+}
+.pm-text:not(:where(.pm-imported-text)) p {
+  margin: 0;
+}
+.pm-text:not(:where(.pm-imported-text)) h1,
+.pm-text:not(:where(.pm-imported-text)) h2,
+.pm-text:not(:where(.pm-imported-text)) h3,
+.pm-text:not(:where(.pm-imported-text)) h4,
+.pm-text:not(:where(.pm-imported-text)) h5,
+.pm-text:not(:where(.pm-imported-text)) h6 {
+  margin: 0 0 0.5em;
+  font-weight: bold;
+}
+.pm-text:not(:where(.pm-imported-text)) p:last-child,
+.pm-text:not(:where(.pm-imported-text)) h1:last-child,
+.pm-text:not(:where(.pm-imported-text)) h2:last-child,
+.pm-text:not(:where(.pm-imported-text)) h3:last-child,
+.pm-text:not(:where(.pm-imported-text)) h4:last-child,
+.pm-text:not(:where(.pm-imported-text)) h5:last-child,
+.pm-text:not(:where(.pm-imported-text)) h6:last-child {
+  margin-bottom: 0;
+}
+.pm-text:not(:where(.pm-imported-text)) h1 {
+  font-size: 1.7em;
+  line-height: 1.15;
+}
+.pm-text:not(:where(.pm-imported-text)) h2 {
+  font-size: 1.3em;
+  line-height: 1.2;
+}
+.pm-text:not(:where(.pm-imported-text)) h3,
+.pm-text:not(:where(.pm-imported-text)) h4,
+.pm-text:not(:where(.pm-imported-text)) h5,
+.pm-text:not(:where(.pm-imported-text)) h6 {
+  line-height: inherit;
+}
+.pm-text:not(:where(.pm-imported-text)) h3 {
+  font-size: 1.17em;
+}
+.pm-text:not(:where(.pm-imported-text)) h4 {
+  font-size: 1em;
+}
+.pm-text:not(:where(.pm-imported-text)) h5 {
+  font-size: 0.83em;
+}
+.pm-text:not(:where(.pm-imported-text)) h6 {
+  font-size: 0.67em;
+}
+/* Keep native typography above host tag resets, but below scoped authored CSS.
+   Editor typography excludes imported copy so this fallback needs only one class. */
+.pm-imported-text :where(p, h1, h2, h3, h4, h5, h6) {
+  margin: revert;
+  font-size: revert;
+  font-weight: revert;
+  line-height: inherit;
+}
+.pm-text.pm-imported-inline-text p {
+  margin: 0;
+}
+/* Source fields for CSS and trusted HTML render as dark code blocks. */
+.pm-code {
+  display: block;
+  width: 100%;
+  min-height: 96px;
+  box-sizing: border-box;
+  margin: 4px 0 0;
+  padding: 10px 12px;
+  border: 1px solid #24344d;
+  border-radius: 6px;
+  background: #0b1220;
+  color: #d7e2f2;
+  font:
+    12px/1.6 ui-monospace,
+    "SF Mono",
+    SFMono-Regular,
+    Menlo,
+    Consolas,
+    "Liberation Mono",
+    monospace;
+  tab-size: 2;
+  resize: vertical;
+}
+.pm-code:focus {
+  outline: 2px solid #3b82f6;
+  outline-offset: 1px;
+  border-color: #3b82f6;
+}
+.pm-code:disabled {
+  opacity: 0.6;
+}
+.pm-richtext-toolbar [data-puck-rte-menu] {
+  flex-wrap: wrap;
+  max-width: min(560px, calc(100vw - 48px));
+}
+/* Keep inline formatting in Puck's dark action bar. Every flex level can
+   shrink and wrap, so a narrow table or column never widens its overlay. */
+.pm-richtext-toolbar--inline {
+  position: relative;
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 100%;
+  border-radius: 4px;
+  background: var(--puck-actionbar-color-bg, #181818);
+  color: #fff;
+}
+.pm-richtext-toolbar--inline [data-puck-rte-menu] {
+  flex-wrap: wrap;
+  gap: 2px;
+  max-width: 100%;
+  min-width: 0;
+}
+/* Flatten only the inline control groups so individual buttons can wrap,
+   including the link form. The full sidebar menu retains its groups. */
+.pm-richtext-toolbar--inline [data-puck-rte-menu] > div {
+  display: contents;
+}
+:where([class*="_DraggableComponent-actions_"]) {
+  max-width: 100%;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+/* The positioned bar moves outside Puck's original action box. Only its
+   visible surface should receive clicks, not the empty box left over text. */
+:where([class*="_DraggableComponent-actions_"]):has(> .pm-selection-actions) {
+  pointer-events: none;
+}
+/* Puck keeps a dragged overlay selected but disables its hit area. Use the
+   registered handle's public grabbed state rather than reactivating that ghost. */
+:where([class*="_DraggableComponent--isSelected_"])
+  .pm-selection-actions:not(:has([data-puck-drag-handle][aria-grabbed="true"])) {
+  pointer-events: auto;
+}
+.pm-selection-actions {
+  width: max-content;
+  max-width: 100%;
+  min-width: 0;
+  flex: 0 1 auto;
+  box-sizing: border-box;
+}
+.pm-selection-actions:not([data-placement]) {
+  visibility: hidden;
+}
+.pm-selection-actions > :where([class*="_ActionBar_"]),
+.pm-selection-actions :where([class*="_ActionBar-group_"]) {
+  min-width: 0;
+  max-width: 100%;
+  height: auto;
+  box-sizing: border-box;
+  flex-wrap: wrap;
+}
+.pm-selection-actions > :where([class*="_ActionBar_"]) {
+  padding: 4px;
+  gap: 2px;
+  border-radius: 6px;
+  background: #181818;
+  box-shadow: 0 2px 8px #0002;
+}
+.pm-selection-actions :where([class*="_ActionBar-label_"]) {
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+}
+.pm-richtext-toolbar--inline .pm-richtext-link {
+  flex: 1 1 100%;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  border: 1px solid #cbd5e1;
+  border-radius: 5px;
+}
+.pm-richtext-link {
+  flex-basis: 100%;
+  min-width: 0;
+  display: grid;
+  gap: 8px;
+  padding: 10px;
+  background: #fff;
+  color: #1f2937;
+  font-size: 13px;
+}
+.pm-richtext-link label {
+  display: grid;
+  gap: 5px;
+}
+.pm-richtext-link input {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 7px 9px;
+  border: 1px solid #cbd5e1;
+  border-radius: 5px;
+  font: inherit;
+}
+.pm-richtext-link-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.pm-richtext-link-actions button {
+  border: 1px solid #d1d5db;
+  border-radius: 5px;
+  padding: 5px 9px;
+  background: #fff;
+  color: #1f2937;
+  font: inherit;
+  cursor: pointer;
+}
+.pm-richtext-link-actions button:hover {
+  background: #f3f4f6;
+}
+.pm-richtext-link small {
+  color: #b91c1c;
+}
+.pm-image img {
+  height: auto;
+  vertical-align: middle;
+  /* MJML sizes image content; borders add to the exported dimensions. Keep
+     host-wide resets out; the document's scoped CSS can override this default. */
+  box-sizing: content-box;
+}
+.pm-image {
+  line-height: 0;
+}
+.pm-image a {
+  display: inline-block;
+  max-width: 100%;
+}
+.pm-image-empty {
+  border: 1px dashed #cbd5e1;
+  border-radius: 6px;
+  padding: 26px 10px;
+  color: #64748b;
+  background: #f8fafc;
+}
+.pm-intrinsic-row,
+.pm-intrinsic-cell {
+  min-width: 0;
+  max-width: 100%;
+}
+.pm-intrinsic-table > .pm-intrinsic-cell {
+  display: table-cell;
+}
+/* Preserve measured desktop/two-column/stacked tracks only while dragging.
+   The normal canvas and exported email retain their intrinsic table layout. */
+.pm-intrinsic-row > .pm-intrinsic-table[data-pm-native-dragging="true"][data-pm-native-drag-axis] {
+  display: grid !important;
+  grid-template-columns: var(--pm-intrinsic-drag-columns);
+  grid-template-rows: var(--pm-intrinsic-drag-rows);
+}
+.pm-intrinsic-row
+  > .pm-intrinsic-table[data-pm-native-dragging="true"][data-pm-native-drag-axis]
+  > .pm-intrinsic-cell {
+  display: flex !important;
+  flex-direction: column;
+  width: auto !important;
+  box-sizing: border-box;
+}
+.pm-intrinsic-table[data-pm-native-dragging="true"] > [data-pm-cell-align="middle"] {
+  justify-content: center;
+}
+.pm-intrinsic-table[data-pm-native-dragging="true"] > [data-pm-cell-align="bottom"] {
+  justify-content: flex-end;
+}
+.pm-intrinsic-text {
+  /* Anywhere changes min-content contributions and therefore sibling widths. */
+  overflow-wrap: normal;
+}
+.pm-intrinsic-error {
+  padding: 12px;
+  color: #991b1b;
+  background: #fef2f2;
+  font:
+    14px/1.4 Arial,
+    sans-serif;
+}
+.pm-button {
+  display: inline-block;
+  vertical-align: middle;
+}
+.pm-button-block {
+  font-size: 0;
+  line-height: 0;
+}
+.pm-social-item {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+  color: inherit;
+  text-decoration: none;
+}
+.pm-social-icon {
+  display: inline-flex;
+  flex: none;
+  line-height: 0;
+  /* Match the icon table: padding is outside content, borders can expand it. */
+  box-sizing: content-box;
+  min-width: min-content;
+}
+.pm-social-icon img {
+  box-sizing: content-box;
+  display: block;
+  object-fit: contain;
+}
+.pm-social-label {
+  padding-left: 10px;
+}
+.pm-spacer {
+  background: repeating-linear-gradient(45deg, #f1f5f9, #f1f5f9 4px, #fff 4px, #fff 8px);
+  border: 1px dashed #cbd5e1;
+}
+/* Keep native spacer guides visible without changing MJML height or baseline. */
+.pm-native-spacer {
+  /* Height describes the inner spacer; MJML places padding on its outer cell. */
+  box-sizing: content-box;
+  border: 0;
+  outline: 1px dashed #cbd5e1;
+  outline-offset: -1px;
+}
+.pm-link-list {
+  padding: 12px;
+  color: #2563eb;
+}
+.pm-link-list span {
+  display: inline-block;
+  margin: 0 7px;
+  text-decoration: underline;
+}
+.pm-table {
+  background: transparent;
+}
+.pm-table:not(.pm-native-table) th,
+.pm-table:not(.pm-native-table) td {
+  padding: 0;
+  border: 0;
+  text-align: left;
+}
+/* ProseMirror needs an empty paragraph for a caret even when the imported cell
+   has no markup. Suppress only that synthetic line while it is unfocused;
+   keyboard focus restores a normal editable line without rewriting the source. */
+.pm-table .pm-imported-empty-cell {
+  line-height: inherit;
+}
+.pm-table .pm-imported-empty-cell:not(:focus-within),
+.pm-table .pm-imported-empty-cell:not(:focus-within) p {
+  margin: 0;
+  line-height: 0;
+}
+.pm-hero {
+  position: relative;
+  overflow: hidden;
+}
+.pm-hero-background {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+.pm-hero-content {
+  position: relative;
+  z-index: 1;
+}
+.pm-accordion details {
+  border: 1px solid #d1d5db;
+  background: #fff;
+}
+.pm-accordion details + details {
+  border-top: 0;
+}
+.pm-accordion summary {
+  padding: 12px 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.pm-accordion details > div {
+  padding: 0 16px 12px;
+}
+.pm-raw {
+  padding: 12px;
+  border: 1px dashed #a8a29e;
+  background: #fafaf9;
+  color: #57534e;
+  display: grid;
+  gap: 4px;
+}
+.pm-raw code {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  font-size: 12px;
+}
+.pm-field {
+  display: grid;
+  gap: 6px;
+}
+.pm-field label {
+  display: grid;
+  gap: 5px;
+  font-size: 12px;
+}
+.pm-field input[type="url"] {
+  padding: 5px 8px;
+  border: 1px solid #cbd5e1;
+  border-radius: 5px;
+  width: 100%;
+  box-sizing: border-box;
+}
+.pm-upload {
+  position: relative;
+  text-align: center;
+  padding: 5px 8px;
+  border: 1px solid #cbd5e1;
+  border-radius: 5px;
+  cursor: pointer;
+}
+.pm-upload input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+  width: 100%;
+}
+.pm-upload:focus-within {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
+.pm-upload[aria-disabled="true"] {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.pm-upload-help {
+  color: #64748b;
+  font-size: 11px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.pm-field small {
+  color: #b91c1c;
+}
+.pm-preview-backdrop {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  border: 0;
+  box-sizing: border-box;
+  color: inherit;
+  background: var(--puck-color-overlay-backdrop, rgb(0 0 0 / 75%));
+  z-index: 10000;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+}
+.pm-preview-backdrop:not([open]) {
+  display: none;
+}
+.pm-preview-backdrop::backdrop {
+  background: transparent;
+}
+.pm-preview-dialog {
+  min-height: 0;
+  width: min(1100px, 100%);
+  height: min(850px, 100%);
+  display: flex;
+  flex-direction: column;
+  background: var(--puck-color-surface, #fff);
+  border-radius: var(--puck-radius-l, 8px);
+  overflow: hidden;
+  font-family: var(--puck-font-family, inherit);
+  color: var(--puck-color-text, #000);
+  box-shadow: 0 24px 70px rgb(0 0 0 / 25%);
+}
+.pm-preview-header {
+  flex-shrink: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px 12px 20px;
+  border-bottom: var(--puck-border-width-regular, 1px) solid var(--puck-color-border, #dcdcdc);
+  gap: 20px;
+}
+.pm-preview-header strong {
+  font-size: 15px;
+  font-weight: 600;
+}
+.pm-preview-header > div:first-child {
+  display: grid;
+  gap: 3px;
+}
+.pm-preview-header span {
+  font-size: 12px;
+  color: var(--puck-color-text-secondary, #5a5a5a);
+}
+.pm-preview-help {
+  flex-shrink: 0;
+  margin: 0;
+  padding: 8px 20px;
+  font-size: 12px;
+  color: var(--puck-color-text-secondary, #5a5a5a);
+  background: var(--puck-color-surface-subtle, #fafafa);
+  border-bottom: var(--puck-border-width-regular, 1px) solid var(--puck-color-border, #dcdcdc);
+}
+.pm-preview-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.pm-preview-actions button[aria-pressed="true"] {
+  background: var(--puck-color-interactive-soft, #f3f6fb);
+  border-color: var(--puck-color-interactive, #0158ad);
+  color: var(--puck-color-interactive, #0158ad);
+}
+.pm-preview-stage {
+  flex: 1;
+  min-height: 0;
+  background: var(--puck-color-surface-muted, #f5f5f5);
+  overflow: auto;
+  display: flex;
+  justify-content: center;
+  padding: 24px;
+}
+.pm-preview-stage iframe {
+  height: 100%;
+  border: 0;
+  background: #fff;
+  box-shadow: 0 8px 28px #0002;
+  transition: width 0.2s ease;
+}
+.pm-preview-desktop {
+  width: min(100%, 800px);
+}
+.pm-preview-mobile {
+  width: min(100%, 390px);
+}
+.pm-preview-status,
+.pm-preview-error {
+  margin: 20px;
+}
+.pm-preview-error,
+.pm-preview-errors {
+  color: #991b1b;
+  background: #fef2f2;
+  padding: 10px 20px;
+}
+.pm-preview-errors {
+  max-height: 25%;
+  overflow: auto;
+  flex-shrink: 0;
+  overflow-wrap: anywhere;
+}
+.pm-preview-errors ul {
+  margin: 5px 0;
+  padding-left: 22px;
+}
+@media (max-width: 600px) {
+  .pm-preview-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .pm-preview-stage {
+    padding: 10px;
+  }
+}
+
+.pm-preview-button:focus-visible,
+.pm-preview-actions button:focus-visible {
+  outline: 2px solid var(--puck-color-focus-ring, #3479be);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pm-preview-stage iframe {
+    transition: none;
+  }
+}

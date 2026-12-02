@@ -1,0 +1,4 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "ignorePatterns": [".cache/**", "tests/fixtures/react-email-reference/LICENSE.md"]
+}

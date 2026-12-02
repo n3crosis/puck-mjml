@@ -1,0 +1,99 @@
+export interface MjmlAttribute {
+  name: string;
+  /** Import-owned native value or omission, released when its visual control is edited. */
+  source?: "import";
+  /** Original native rule and raw controls; imported rules yield only to later visual edits. */
+  importBaseline?: { native: string; controls: Record<string, unknown> };
+  /** Original entity spelling; advisory metadata revalidated only for unchanged values. */
+  importSource?: { name: string; value: string; source: string };
+  value?: string;
+  /** Preserve a host-trusted template expression instead of validating a concrete native value. */
+  template?: boolean;
+  /** Omit the element's local attribute so MJML classes/defaults can supply it. */
+  inherit?: boolean;
+}
+
+export interface MjmlElementOptions {
+  mjClass?: string;
+  mjmlAttributes?: MjmlAttribute[];
+}
+
+export interface MjmlEndingContent {
+  /** Trusted ending-tag HTML. Undefined uses the visual fields; empty string clears the content. */
+  htmlContent?: string;
+  /** Safe imported Text source and visual baseline; native styles persist through edits. */
+  importedRichText?: { source: string; baseline: string };
+  /** Safe imported Table structure and baseline; edited cells retain native omissions. */
+  importedTableContent?: { source: string; baseline: string };
+}
+
+export interface MjmlComponentDefaults {
+  tag: string;
+  attributes: MjmlAttribute[];
+}
+
+export interface MjmlClassDefinition {
+  name: string;
+  attributes: MjmlAttribute[];
+  components?: MjmlComponentDefaults[];
+}
+
+export interface EmailBlock {
+  type: string;
+  props: Record<string, unknown> & MjmlElementOptions & MjmlEndingContent & { id?: string };
+  readOnly?: Partial<Record<string, boolean>>;
+}
+
+export interface EmailSettings {
+  subject?: string;
+  previewText?: string;
+  subjectHtmlContent?: string;
+  previewHtmlContent?: string;
+  lang?: string;
+  dir?: "auto" | "ltr" | "rtl";
+  owa?: "none" | "desktop";
+  width?: number;
+  backgroundColor?: string;
+  fontFamily?: string;
+  breakpoint?: number;
+  /** Native mj-breakpoint width. Overrides the numeric visual setting when present. */
+  breakpointWidth?: string;
+  fontImports?: { name: string; href: string }[];
+  headStyles?: { css: string; inline: "head" | "inline" }[];
+  /** Load the Tailwind browser runtime on the editing canvas. Email CSS stays the host's responsibility. */
+  tailwind?: boolean | "true" | "";
+  /** @deprecated Ignored. Executable runtime URLs must be supplied by the host through EmailEditorProps.tailwindRuntime. */
+  tailwindScriptUrl?: string;
+  htmlAttributes?: { selector: string; name: string; value: string }[];
+  rawHead?: string;
+  rawFileStart?: string;
+  bodyAttributes?: MjmlAttribute[];
+  bodyMjClass?: string;
+  attributeDefaults?: MjmlAttribute[];
+  componentDefaults?: MjmlComponentDefaults[];
+  mjmlClasses?: MjmlClassDefinition[];
+  sections?: EmailBlock[];
+}
+
+export interface EmailDocument {
+  root: { props?: EmailSettings; readOnly?: Partial<Record<keyof EmailSettings, boolean>> };
+  content: EmailBlock[];
+}
+
+export interface CompileError {
+  line?: number;
+  message: string;
+  tagName?: string;
+}
+
+export interface CompiledEmail {
+  mjml: string;
+  html: string;
+  errors: CompileError[];
+}
+
+export interface ExportOptions {
+  allowRawHtml?: boolean;
+  /** Opt in to bounded PNG/JPEG/GIF/WebP data URLs in mj-image src. These embedded assets are not hosted and may not display in email clients. */
+  allowLocalImages?: boolean;
+}
